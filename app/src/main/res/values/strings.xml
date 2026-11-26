@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">实时字幕</string>
+    <string name="start">启动字幕</string>
+    <string name="stop">停止字幕</string>
+    <string name="language_pack">语言包</string>
+    <string name="settings">字幕设置</string>
+    <string name="network">网络模式</string>
+    <string name="permission_needed">需要授权才能运行</string>
+    <string name="mic_source">麦克风（外放拾音）</string>
+    <string name="internal_source">系统内部音频</string>
+    <string name="downloaded">已下载</string>
+    <string name="download">下载</string>
+    <string name="downloading">下载中</string>
+    <string name="delete">删除</string>
+</resources>

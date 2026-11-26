@@ -1,0 +1,2 @@
+-keep class com.livesubtitle.app.** { *; }
+-dontwarn okhttp3.**
