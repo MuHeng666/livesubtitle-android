@@ -83,8 +83,22 @@ class AsrEngine(
     }
 
     fun isLocaleSupported(locale: String): Boolean {
-        val available = SpeechRecognizer.getAvailableLanguages(context)
-        return available.any { it.equals(locale, ignoreCase = true) }
+        // getAvailableLanguages 在不同 SDK 版本的签名不一致，用反射兼容处理。
+        // 反射失败时退化为「只要设备能识别就认为支持」，避免误判导致功能不可用。
+        return try {
+            val method = SpeechRecognizer::class.java.getMethod(
+                "getAvailableLanguages", android.content.Context::class.java
+            )
+            @Suppress("UNCHECKED_CAST")
+            val langs = method.invoke(null, context) as? java.util.Collection<String>
+            langs?.any { lang ->
+                lang.equals(locale, ignoreCase = true) ||
+                    lang.startsWith(locale.substringBefore('-'), ignoreCase = true)
+            } ?: SpeechRecognizer.isRecognitionAvailable(context)
+        } catch (e: Exception) {
+            Log.w(TAG, "getAvailableLanguages unavailable, fallback", e)
+            SpeechRecognizer.isRecognitionAvailable(context)
+        }
     }
 
     fun stop() {
